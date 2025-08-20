@@ -1,0 +1,33 @@
+query RunInput {
+  cart {
+    attribute {
+      key
+      value
+    }
+    lines {
+      id
+      quantity
+      attribute(key:"bundle-product") {
+       value
+      }
+      cost {
+        subtotalAmount {
+          amount
+        }
+      }
+      merchandise {
+        ... on ProductVariant {
+          id
+          title
+          product {
+            id
+            title
+          }
+        }
+      }
+    }
+  }
+  discount {
+    discountClasses
+  }
+}
